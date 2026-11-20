@@ -18,7 +18,7 @@ Make one folder per Short, named with a short slug, where the user asks, else `p
 Run `transcribe.py` and read every line of `work/transcript_raw.md`. The transcript keeps ums, stutters, and restarts, so retakes show in the text. When the recording is longer than the Short, such as a full tutorial, first pick its strongest 30 to 60 seconds: cuts can be one or a few ranges from anywhere in the file. Write `## Cuts` in `edit.md`:
 
 - Keep the last complete take of any repeated line. Drop false starts, stray fillers, and dead air.
-- Cut between words, never inside one; use the word times in the `.json` for a restart mid-sentence.
+- Cut between words, never inside one. Use the word times in the `.json` to find a restart mid-sentence, then check each cut against the audio's silences, since word times can drift.
 - Start about 0.1s before the first word and end about 0.1s after the last. Leave a natural breath after commas and list items. Never speed up the voice.
 
 Run `cut.py --look` and read the gridded stills, taken from the kept footage, for `Framing: x, y`, the face center. A landscape recording crops to vertical around that point. Add `--grade` to compare a subtle ffmpeg grade side by side, or use `Grade: none` when the footage already looks good.
