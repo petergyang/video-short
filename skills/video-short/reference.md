@@ -26,7 +26,7 @@ $S/py $S/capture.py "https://example.com/pricing" "$P/broll/pricing.png"
 # 2. Optional generation (needs GEMINI_API_KEY with billing enabled)
 $S/py $S/generate.py image "$P/broll/castle.jpg" --prompt "..."   # a first frame for a video clip, never B-roll on its own
 $S/py $S/generate.py video "$P/broll/castle.mp4" --prompt "slow push through the gate" --image "$P/broll/castle.jpg" --seconds 6
-$S/py $S/generate.py music "$P/music.mp3" --prompt "warm lo-fi, Rhodes piano, soft brushed drums" --seconds 45
+$S/py $S/generate.py music "$P/music.mp3" --prompt "driving house groove, punchy drums and bass, no lead melody" --seconds 45
 
 # 3. Draft and review: run review.py in the background and wait for it to print the notes
 $S/py $S/render.py "$P" --draft
@@ -125,7 +125,7 @@ A `graphic:` file is a self-contained HyperFrames sub-composition: inline CSS an
 
 Keep motion purposeful: one entrance per element, eased, then hold. Check it in the draft before the final render.
 
-Before writing a graphic from scratch, check whether one of these [HyperFrames catalog](https://hyperframes.heygen.com/catalog) items fits. Install it in a scratch folder with `npx hyperframes@0.8.169 add <name> --json`, read it, then adapt it into a `graphic:` file: size it to the panel, inline what it needs, use the style's fonts and colors, and enlarge any text a phone can't read. Show real text and numbers. A chat or app mockup illustrates an idea and never stands in as proof of what a product did.
+Before writing a graphic from scratch, check whether one of these [HyperFrames catalog](https://hyperframes.heygen.com/catalog) items fits. Install it in a scratch folder with `npx hyperframes@0.8.169 add <name> --json`, read it, then adapt it into a `graphic:` file: size it to the panel, inline what it needs, use the style's fonts and colors, and enlarge any text a phone can't read. Show real text and numbers. A chat or app mockup illustrates an idea and never shows a result the product didn't produce.
 
 - **Prompts and chats:** `typed-prompt`, `claude-exchange`, `chatgpt-exchange`, `message-thread-reveal`, `notes-reveal`.
 - **Pointing at something:** `cursor-annotate`, `cursor-text-select`.
@@ -164,7 +164,7 @@ Look at a clip before using it: `ffmpeg -ss 2 -i clip.mp4 -frames:v 1 /tmp/look.
 
 ## style.json
 
-`sound_effects` is the default for the `Sound effects:` line. Every key is optional; missing keys fall back to `styles/default.json`. `pad` is the band's horizontal and vertical padding; `max_words` and `max_chars` cap each caption, which also splits at punctuation and pauses; `border` with zero alpha draws no outline. Font paths are relative to the style file; weights pick a weight from a variable font. The default is Inter for everything. Colors are `#RRGGBB` or `#RRGGBBAA`. `projects_dir` is where new projects go when the user doesn't say. `grade` is the default ffmpeg grade, used when `edit.md` has no `Grade:` line.
+`sound_effects` is the default for the `Sound effects:` line. `music_prompt` is the default genre prompt for a generated music bed. Every key is optional; missing keys fall back to `styles/default.json`. `pad` is the band's horizontal and vertical padding; `max_words` and `max_chars` cap each caption, which also splits at punctuation and pauses; `border` with zero alpha draws no outline. Font paths are relative to the style file; weights pick a weight from a variable font. The default is Inter for everything. Colors are `#RRGGBB` or `#RRGGBBAA`. `projects_dir` is where new projects go when the user doesn't say. `grade` is the default ffmpeg grade, used when `edit.md` has no `Grade:` line.
 
 ```json
 {

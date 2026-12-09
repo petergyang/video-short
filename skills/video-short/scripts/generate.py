@@ -2,7 +2,7 @@
 Needs GEMINI_API_KEY with billing enabled, from the environment or ~/.config/video-short/.env (a line GEMINI_API_KEY=...).
 usage: generate.py image OUT.jpg --prompt "..." [--aspect 9:16]
        generate.py video OUT.mp4 --prompt "..." [--image START.jpg] [--seconds 6] [--aspect 9:16]
-       generate.py music OUT.mp3 --prompt "warm lo-fi, Rhodes, soft drums" [--seconds 45]
+       generate.py music OUT.mp3 --prompt "driving house groove, punchy drums and bass, no lead melody" [--seconds 45]
 --model overrides the default model. Model IDs: https://ai.google.dev/gemini-api/docs/models"""
 import argparse, base64, json, mimetypes, os, re, sys, time, urllib.error, urllib.request
 
