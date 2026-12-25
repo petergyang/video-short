@@ -27,7 +27,7 @@ Answer each check yes or no before sharing the final render. Fix any no first.
 
 ## Review and final
 
-18. Before the first review, did the draft pass the step 4 frame checks?
+18. Before the first review, did the draft pass the step 4 frame checks and a fresh-eyes visual critique of opening, contact, and cut frames?
 19. Was every note from the review page applied to `edit.md`, and did the user approve the last draft?
 20. Does `qa.py` pass every check?
 21. In the QA frames, does every check in SKILL.md step 4 hold?
@@ -35,3 +35,4 @@ Answer each check yes or no before sharing the final render. Fix any no first.
 
 23. Does the review show moving video after seeking and keep playback available after Send?
 24. Is a foreground feedback poll active during review, with applied batches acknowledged before the next poll?
+25. Were working files kept until every clip passed QA and was delivered, with review and re-render inputs preserved?

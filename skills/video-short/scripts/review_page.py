@@ -25,6 +25,8 @@ html, body { height: 100%; overflow: hidden; }
 body { background: var(--canvas); color: var(--txt); font: 13px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, sans-serif; -webkit-font-smoothing: antialiased; display: flex; }
 .stage { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 12px; padding: 20px 28px; }
 .player { --ratio: 1.777778; position: relative; flex: none; width: min(100%, calc((100vh - 145px) * var(--ratio))); aspect-ratio: var(--ratio); background: #000; border-radius: 10px; overflow: hidden; }
+/* leave room for the spots under the timeline */
+.stage:has(.checks:not([hidden])) .player { width: min(100%, calc(max(40vh, 100vh - 370px) * var(--ratio))); }
 .player video, .player canvas, .player img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .player video { opacity: 0; pointer-events: none; }
 .player canvas { cursor: pointer; }
@@ -45,9 +47,12 @@ body { background: var(--canvas); color: var(--txt); font: 13px/1.5 -apple-syste
 .band.nolabel { color: transparent; }
 .pin { position: absolute; top: 2px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: var(--pin); z-index: 4; cursor: pointer; }
 .pin:hover { transform: scale(1.4); }
+.mark { position: absolute; bottom: 2px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--btn-bg); color: var(--btn-fg); font: 600 9px/14px ui-monospace, monospace; text-align: center; z-index: 4; cursor: pointer; }
+.mark:hover { transform: scale(1.25); }
 #head { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--strong-txt); pointer-events: none; z-index: 3; }
-.rail { flex: none; width: 352px; display: flex; flex-direction: column; border-left: 1px solid var(--hair); background: var(--rail); }
-.rail-scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 16px 12px 12px; }
+.rail { flex: none; width: clamp(320px, 34vw, 420px); display: flex; flex-direction: column; border-left: 1px solid var(--hair); background: var(--rail); }
+.rail-scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 0 12px 12px; }
+.rail-top { flex: none; padding: 16px 12px 0; }
 .rail-head { display: flex; align-items: center; gap: 7px; padding: 0 4px 10px; }
 .section { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mute); }
 .dim { color: var(--faint); font-size: 11px; }
@@ -60,11 +65,25 @@ body { background: var(--canvas); color: var(--txt); font: 13px/1.5 -apple-syste
 .keys { position: absolute; right: 0; bottom: 74px; z-index: 10; width: 250px; padding: 10px 12px; border: 1px solid var(--strong-border); border-radius: 8px; background: var(--card); box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.45); color: var(--mute); font-size: 12px; }
 .keys div { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; }
 kbd { font: 10.5px ui-monospace, monospace; padding: 1px 5px; border: 1px solid var(--hair); border-radius: 4px; background: var(--soft); color: var(--txt); }
+.checks { width: min(100%, 860px); flex: 1 1 0; min-height: 96px; display: flex; flex-direction: column; }
+.checks[hidden] { display: none; }
+.checks .rail-head { flex: none; padding: 4px 0 8px; }
+.check-list { flex: 1; min-height: 0; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 6px; align-content: start; padding-bottom: 4px; }
+.check { position: relative; display: flex; align-items: flex-start; gap: 8px; padding: 8px 10px; border: 1px solid var(--card-border); border-radius: 8px; background: var(--card); cursor: pointer; }
+.check:hover, .check:focus-visible { border-color: var(--focus); outline: none; }
+.check.now { border-color: var(--btn-bg); }
+.check .n { flex: none; width: 18px; height: 18px; border-radius: 50%; background: var(--btn-bg); color: var(--btn-fg); font: 600 10px/18px ui-monospace, monospace; text-align: center; }
+.check .body { flex: 1; min-width: 0; }
+.check b { font-weight: 600; font-size: 12.5px; color: var(--strong-txt); }
+.check .when { margin-left: 6px; color: var(--mute); font: 11px ui-monospace, monospace; }
+.check small { display: block; color: var(--mute); font-size: 12px; line-height: 1.4; }
+.check .say { flex: none; padding: 3px 9px; border: 1px solid var(--strong-border); border-radius: 6px; background: var(--soft); color: var(--txt); font-size: 11.5px; font-weight: 500; cursor: pointer; }
+.check .say:hover { border-color: var(--btn-bg); }
 .compose { margin-bottom: 12px; padding: 13px 14px; border: 1px solid var(--strong-border); border-radius: 8px; background: var(--card); box-shadow: 0 4px 14px -8px rgba(27, 26, 22, 0.3); }
 .compose-head { display: flex; align-items: center; gap: 7px; margin-bottom: 9px; }
 textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--hair); border-radius: 6px; background: var(--input-bg); font-size: 13px; line-height: 1.5; resize: none; outline: none; }
 textarea:focus { border-color: var(--focus); background: var(--card); }
-#note { min-height: 72px; }
+#note { min-height: 120px; font-size: 14px; }
 .compose-foot { display: flex; align-items: center; gap: 8px; margin-top: 9px; }
 .btn { padding: 6px 12px; border: 1px solid var(--btn-bg); border-radius: 6px; background: var(--btn-bg); color: var(--btn-fg); font-size: 12px; font-weight: 500; cursor: pointer; }
 .btn:disabled { border-color: var(--hair); background: var(--soft); color: var(--faint); cursor: default; }
@@ -86,10 +105,13 @@ textarea:focus { border-color: var(--focus); background: var(--card); }
 .send { width: 100%; padding: 10px 12px; border: 1px solid var(--btn-bg); border-radius: 6px; background: var(--btn-bg); color: var(--btn-fg); font-size: 12.5px; font-weight: 500; cursor: pointer; }
 #status { min-height: 16px; color: var(--mute); font-size: 11.5px; text-align: center; }
 @media (max-aspect-ratio: 4/5) {   /* phone or portrait window: video and timeline on top, comments below */
-  body { flex-direction: column; }
+  html, body { height: auto; min-height: 100%; overflow: auto; }
+  body { flex-direction: column; min-height: 100vh; }
   .stage { flex: none; padding: 12px 14px 6px; gap: 8px; }
-  .player { width: min(100%, calc(46vh * var(--ratio))); }
-  .rail { width: 100%; flex: 1; min-height: 0; border-left: 0; border-top: 1px solid var(--hair); }
+  .player, .stage:has(.checks:not([hidden])) .player { width: min(100%, calc(38vh * var(--ratio))); }
+  .checks { flex: none; max-height: 18vh; }
+  #note { min-height: 64px; }
+  .rail { width: 100%; flex: 1 0 auto; border-left: 0; border-top: 1px solid var(--hair); }
 }
 """
 
@@ -129,7 +151,8 @@ function tick() {
   const t = v.currentTime, s = sceneAt(t);
   $("tc").innerHTML = `${fmt(t)} <span>/ ${fmt(DUR)}</span>`;
   $("scene").textContent = `${short(s.id)} · ${s.layout}`;
-  $("at").textContent = `${fmt(t)} · ${short(s.id)}`;
+  const at = +(note.dataset.t ?? t);   // a note in progress keeps its own time while the video plays on
+  $("at").textContent = `${fmt(at)} · ${short(sceneAt(at).id)}`;
   $("head").style.left = (t / DUR) * 100 + "%";
   document.querySelectorAll(".band").forEach((b) => b.classList.toggle("cur", b.dataset.id === s.id));
   $("play").textContent = v.paused ? "▶" : "❚❚";
@@ -170,6 +193,35 @@ bar.addEventListener("mousedown", (e) => { drag = true; v.pause(); scrub(e); });
 addEventListener("mousemove", (e) => drag && scrub(e));
 addEventListener("mouseup", () => (drag = false));
 
+// Spots the agent asked the reviewer to check: click a row, a numbered mark, or press 1-9 to play into it.
+const LEAD = 5;   // seconds of run-up, so the reviewer sees what leads into the spot
+const playSpot = (c) => { seek(c.t - LEAD); if (v.paused) toggle(); };
+const noteAt = (t) => { if (note.value.trim()) add(); note.dataset.t = t; note.focus(); tick(); };
+$("checks").hidden = !CHECKS.length;
+$("check-count").textContent = CHECKS.length || "";
+$("check-hint").textContent = `Plays from ${LEAD}s before`;
+CHECKS.forEach((c, i) => {
+  const el = document.createElement("div");
+  el.className = "check"; el.dataset.t = c.t; el.tabIndex = 0; el.setAttribute("role", "button");
+  el.innerHTML = `<span class="n">${i + 1}</span><span class="body"><b></b><span class="when">${fmt(c.t)}</span><small></small></span><button class="say" type="button">Note</button>`;
+  el.querySelector("b").textContent = c.label;
+  el.querySelector("small").textContent = c.note || "";
+  el.querySelector(".say").setAttribute("aria-label", `Add a note on ${c.label}`);
+  el.querySelector(".say").onclick = (e) => { e.stopPropagation(); noteAt(c.t); };
+  el.onclick = () => { playSpot(c); el.blur(); };
+  el.onkeydown = (e) => { if (e.key === "Enter" && e.target === el) playSpot(c); };
+  $("check-list").appendChild(el);
+  const m = document.createElement("div");
+  m.className = "mark"; m.textContent = i + 1; m.title = `${i + 1}. ${c.label}`; m.style.left = (c.t / DUR) * 100 + "%";
+  m.onmousedown = (e) => e.stopPropagation(); m.onclick = (e) => { e.stopPropagation(); playSpot(c); };
+  bar.appendChild(m);
+});
+// Light up the spot when the playhead reaches it, so the run-up isn't mistaken for the spot itself.
+v.addEventListener("timeupdate", () => {
+  const on = CHECKS.filter((c) => c.t <= v.currentTime + 0.1).pop();
+  document.querySelectorAll(".check").forEach((el) => el.classList.toggle("now", !!on && +el.dataset.t === on.t && v.currentTime - on.t < 5));
+});
+
 function render() {
   document.querySelectorAll(".pin").forEach((p) => p.remove());
   state.comments.sort((a, b) => a.t - b.t);
@@ -202,17 +254,18 @@ function add() {
   if (!text) return;
   const t = +(+(note.dataset.t ?? v.currentTime)).toFixed(3), s = sceneAt(t); delete note.dataset.t;
   state.comments.push({ t, scene: s.id, scene_start: s.start, scene_end: s.end, note: text });
-  note.value = ""; $("add").disabled = true; save(); render(); note.blur();
+  note.value = ""; $("add").disabled = true; save(); render(); note.blur(); tick();
 }
 // Commenting never pauses: the note keeps the time you started typing.
-note.onfocus = () => { if (!note.value.trim()) note.dataset.t = v.currentTime; };
+note.onfocus = () => { note.dataset.t ??= v.currentTime; };
+note.onblur = () => { if (!note.value.trim()) { delete note.dataset.t; tick(); } };
 note.oninput = () => { $("add").disabled = !note.value.trim(); updateSend(); };
 note.onkeydown = (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); add(); } if (e.key === "Escape") { note.value = ""; delete note.dataset.t; $("add").disabled = true; note.blur(); } };
 $("overall").onkeydown = (e) => { if (e.key === "Escape") $("overall").blur(); };
 $("add").onclick = add;
 
 addEventListener("keydown", (e) => {
-  if (e.target.tagName === "TEXTAREA" || e.target.tagName === "SELECT") return;
+  if (e.target.tagName === "TEXTAREA" || e.target.tagName === "SELECT" || e.target.className === "say") return;
   const step = e.shiftKey ? 1 : 1 / FPS;
   if (e.code === "Space") { e.preventDefault(); toggle(); }
   else if (e.key === "ArrowLeft") { e.preventDefault(); v.pause(); seek(v.currentTime - step); }
@@ -220,6 +273,7 @@ addEventListener("keydown", (e) => {
   else if (e.key === "c") { e.preventDefault(); note.focus(); }
   else if (e.key === "<" || e.key === ",") { e.preventDefault(); stepSpeed(-1); }
   else if (e.key === ">" || e.key === ".") { e.preventDefault(); stepSpeed(1); }
+  else if (CHECKS[e.key - 1] && /^[1-9]$/.test(e.key)) { e.preventDefault(); playSpot(CHECKS[e.key - 1]); }
 });
 
 $("send").onclick = async () => {
@@ -280,15 +334,32 @@ def probe(video):
     return float(info["format"]["duration"]), round(int(num) / int(den))
 
 
-def write_page(root, page, video, scenes):
-    """Write the review page for video. scenes: [{id, start, end, layout, visual, spoken}] covering the whole video."""
+def load_checks(path):
+    """Read spots for the reviewer to check: [{"t": seconds, "label": text, "note": optional text}], or {"checks": [...]}."""
+    data = read_json(path)
+    if isinstance(data, dict):
+        data = data.get("checks")
+    if not isinstance(data, list):
+        raise ValueError(f"{path}: expected a list of checks")
+    checks = []
+    for c in data:
+        if not isinstance(c, dict) or not isinstance(c.get("t"), (int, float)) or not isinstance(c.get("label"), str):
+            raise ValueError(f"{path}: each check needs a numeric t and a label: {c!r}")
+        checks.append({"t": round(float(c["t"]), 3), "label": c["label"], "note": str(c.get("note") or "")})
+    return sorted(checks, key=lambda c: c["t"])
+
+
+def write_page(root, page, video, scenes, checks=None):
+    """Write the review page for video. scenes: [{id, start, end, layout, visual, spoken}] covering the whole video.
+    checks: optional [{t, label, note}] spots to check, shown as a clickable list (see load_checks)."""
     dur, fps = probe(video)
     src = "/" + os.path.relpath(video, root) + f"?v={int(os.path.getmtime(video))}"
     os.makedirs(os.path.dirname(page), exist_ok=True)
     poster = os.path.join(os.path.dirname(page), "poster.jpg")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", video, "-frames:v", "1", "-q:v", "3", poster], check=True)
     poster_src = "/" + os.path.relpath(poster, root) + f"?v={os.stat(video).st_mtime_ns}"
-    content = PAGE.format(css=CSS, js=JS, src=html.escape(src), poster=html.escape(poster_src), scenes=json.dumps(scenes), dur=dur, fps=fps)
+    content = PAGE.format(css=CSS, js=JS, src=html.escape(src), poster=html.escape(poster_src), scenes=json.dumps(scenes),
+                          checks=json.dumps(checks or []).replace("</", "<\\/"), dur=dur, fps=fps)
     atomic_text(page, content)
 
 
@@ -570,22 +641,29 @@ PAGE = """<!DOCTYPE html>
         <div><span>One frame</span><span><kbd>←</kbd> <kbd>→</kbd></span></div>
         <div><span>One second</span><span><kbd>Shift</kbd> + arrows</span></div>
         <div><span>Playback speed</span><span><kbd>&lt;</kbd> <kbd>&gt;</kbd></span></div>
+        <div><span>Play up to a spot</span><span><kbd>1</kbd>–<kbd>9</kbd></span></div>
         <div><span>Comment on this frame</span><kbd>C</kbd></div>
         <div><span>Add comment</span><kbd>Enter</kbd></div>
         <div><span>Back to the video</span><kbd>Esc</kbd></div>
       </div>
       <div id="bar"><div id="head"></div></div>
     </div>
+    <section id="checks" class="checks" hidden>
+      <div class="rail-head"><span class="section">Spots to check</span><span id="check-count" class="dim"></span><span id="check-hint" class="dim push"></span></div>
+      <div id="check-list" class="check-list"></div>
+    </section>
   </main>
   <aside class="rail">
-    <div class="rail-scroll">
-      <div class="rail-head"><span class="section">Video review</span><span id="count" class="dim"></span>
+    <div class="rail-top">
+      <div class="rail-head"><span class="section">Your feedback</span><span id="count" class="dim"></span>
         <button id="theme" class="icon-btn push" type="button" aria-label="Toggle light or dark mode">☀</button></div>
       <div class="compose">
-        <div class="compose-head"><span class="chip" id="at">0:00.00</span></div>
+        <div class="compose-head"><span class="chip" id="at">0:00.00</span><span class="dim">Note at this time</span></div>
         <textarea id="note" placeholder="What should change here?"></textarea>
         <div class="compose-foot"><button id="add" class="btn push" type="button" disabled>Add comment<span class="key">⏎</span></button></div>
       </div>
+    </div>
+    <div class="rail-scroll">
       <div id="list" class="cards"></div>
     </div>
     <div class="rail-foot">
@@ -597,6 +675,7 @@ PAGE = """<!DOCTYPE html>
   </aside>
   <script>
     const SCENES = {scenes};
+    const CHECKS = {checks};
     const DUR = {dur}, FPS = {fps};
     {js}
   </script>

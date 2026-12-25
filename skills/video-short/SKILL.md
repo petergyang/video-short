@@ -15,7 +15,7 @@ On first use, run `setup.sh`. If it lists missing tools, tell the user Video Sho
 
 Make one folder per Short, named with a short slug, where the user asks, else `projects_dir` from the style file, else the current folder. Leave the recording untouched and point `Source:` at it.
 
-Run `transcribe.py` and read every line of `work/transcript_raw.md`. The transcript keeps ums, stutters, and restarts, so retakes show in the text. When the recording is longer than the Short, such as a full tutorial, first pick its strongest 30 to 60 seconds: cuts can be one or a few ranges from anywhere in the file. Write `## Cuts` in `edit.md`:
+Run `transcribe.py` and read every line of `work/transcript_raw.md`. The transcript keeps ums, stutters, and restarts, so retakes show in the text. When the recording is longer than the Short, such as a full tutorial, first pick its strongest 30 to 60 seconds. Assume the viewer has no context and will watch quickly once: keep 1 to 2 self-contained ideas and cut setup tangents. Cuts can be one or a few ranges from anywhere in the file. Write `## Cuts` in `edit.md`:
 
 - Keep the last complete take of any repeated line. Drop false starts, stray fillers, and dead air.
 - Cut between words, never inside one. Use the word times in the `.json` to find a restart mid-sentence, then check each cut against the audio's silences, since word times can drift.
@@ -51,9 +51,9 @@ Show the plan in chat and wait for a go:
 
 ## 3. Draft and review
 
-Run `render.py --draft`, then `qa.py` on it, and fix failed frame checks before review. Run `review.py` in a persistent shell session and open its printed URL. Verify the moving picture and seeking in the real browser. The server keeps playback available after Send.
+Run `render.py --draft`, then `qa.py` on it, and fix failed checks. Before opening review, give `work/qa/opening.jpg`, `work/qa/contact.jpg`, and `work/qa/cuts/*.jpg` to a fresh subagent with only the hook line (judge them yourself if your agent has no subagents) to check for flicker, awkward cuts, unreadable phone text, fake-looking generated clips, or static beats; fix or rebuild any weak graphic or shot and re-render. Then run `review.py` in a persistent shell session and open its printed URL. Verify the moving picture and seeking in the real browser. The server keeps playback available after Send.
 
-Run `review.py --poll WORK` in the foreground and await it while the user reviews; keep the agent turn active so Send delivers notes without another chat prompt. The page shows whether an agent is listening. Read each returned batch and its frames, apply the notes to `edit.md`, render, and rerun `review.py --no-open` with the same project. After verifying the next draft, run `review.py --ack WORK BATCH_ID` and poll again. Keep unacknowledged notes until applied. Repeat until an approval batch arrives. If review pauses, tell the user that later notes remain saved until listening resumes.
+Run `review.py --poll WORK` while the user reviews. In Claude Code, run it with `run_in_background: true` and end your turn; Claude Code wakes you when Send delivers notes. In other harnesses, run it in the foreground and keep the turn active. The page shows whether an agent is listening. Read each returned batch and its frames, apply the notes to `edit.md`, render, and rerun `review.py --no-open` with the same project. After verifying the next draft, run `review.py --ack WORK BATCH_ID` and poll again. Keep unacknowledged notes until applied. Repeat until an approval batch arrives. If review pauses, tell the user that later notes remain saved until listening resumes.
 
 ## 4. Final
 
@@ -64,6 +64,8 @@ Run `render.py`, then `qa.py`, and fix any failed check. Look at `opening.jpg`, 
 - Text and clip details are readable at phone size.
 
 You can't hear the mix, so ask the user to listen for music level and clipped words. Run [eval.md](eval.md), then share the video path, duration, and loudness.
+
+After every requested final clip passes QA and is delivered, move only this task’s unused temporary crops, tracking files and intermediate renders to Trash. Keep originals, editable inputs, review notes, requested versions and anything needed for playback or a re-render. If review is still open or Trash is unavailable, leave the files in place.
 
 ## Style
 
