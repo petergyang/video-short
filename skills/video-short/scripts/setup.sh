@@ -16,6 +16,7 @@ fi
 "$DIR/py" -c "import numpy" || exit 1
 HF=hyperframes@0.8.169
 LOG="$(mktemp)"
+trap 'rm -f "$LOG"' EXIT
 quiet() { "$@" >"$LOG" 2>&1 || { tail -c 1500 "$LOG"; return 1; }; }   # progress spinners stay out of the agent's context
 quiet npx -y $HF browser ensure || { echo "HyperFrames could not download its Chrome"; exit 1; }
 quiet npx -y $HF models install parakeet || { echo "HyperFrames could not download the Parakeet speech model"; exit 1; }

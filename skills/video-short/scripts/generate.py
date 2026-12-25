@@ -7,7 +7,7 @@ usage: generate.py image OUT.jpg --prompt "..." [--aspect 9:16]
 import argparse, base64, json, mimetypes, os, re, sys, time, urllib.error, urllib.request
 
 API = "https://generativelanguage.googleapis.com/v1beta"
-MODELS = {"image": "gemini-nano-banana-2.1", "video": "gemini-omni-1.1-flash", "music": "lyria-3-clip-preview"}
+MODELS = {"image": "gemini-nano-banana-2.1", "video": "gemini-omni-1.2-flash", "music": "lyria-3-clip-preview"}
 LONG_MUSIC = "lyria-3.5"   # the clip model always makes 30 seconds
 
 
@@ -31,7 +31,8 @@ def call(url, key, body=None, timeout=300):
         with urllib.request.urlopen(req, timeout=timeout) as r:
             return json.loads(r.read() or b"{}")
     except urllib.error.HTTPError as e:
-        sys.exit(f"Gemini API error {e.code}: {e.read().decode()[:600]}")
+        body_text = e.read().decode("utf-8", errors="replace").replace(key, "[REDACTED]")
+        sys.exit(f"Gemini API error {e.code}: {body_text[:600]}")
 
 
 def interaction_output(res, kind):

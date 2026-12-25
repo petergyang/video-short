@@ -10,4 +10,4 @@ if ! "$V/bin/python" -c "import numpy" 2>/dev/null; then
   if command -v uv >/dev/null; then uv pip install -q -p "$V/bin/python" numpy || exit 1
   else "$V/bin/pip" install -q --disable-pip-version-check numpy || exit 1; fi
 fi
-exec "$V/bin/python" "$@"
+exec "$V/bin/python" -B "$@"
